@@ -4,21 +4,14 @@
  *
  * It used to be the effects catalogue itself: hero, then sixty-one cards under
  * six category headings. That was right while effects were all there was. With
- * nineteen templates and eight grids beside them it stopped being right, for a
- * reason worth writing down: a homepage that is one tier's index tells the
- * reader the other tiers are afterthoughts, whatever the nav says. The wall
- * moved to /effects unchanged and this page became three shelves.
+ * grids beside them it stopped being right, for a reason worth writing down: a
+ * homepage that is one tier's index tells the reader the other tiers are
+ * afterthoughts, whatever the nav says. The wall moved to /effects unchanged
+ * and this page became shelves.
  *
- * Effects first, then grids, then templates. The shelves used to lead with
- * templates, on the reasoning that a template is a page and everybody already
- * knows what a page is, so it is the one tier that explains itself. That is
- * true and it was still the wrong lead: the effects are the bulk of the
- * library and the thing anybody arrives here for, and a front door that opens
- * on the smallest tier buries them.
- *
- * The order it leaves is also the order of assembly, which is a better story
- * than the old one: a piece, then the rules a page is laid out on, then a
- * whole page with both in it.
+ * Effects first, then grids. The effects are the bulk of the library and the
+ * thing anybody arrives here for. There was a third shelf of templates, whole
+ * pages built from both, until templates came off the site.
  *
  * The three on each shelf are chosen by hand and listed here rather than taken
  * off the front of the catalogue. Alphabetical order is not a curation, and a
@@ -30,25 +23,13 @@ import Base from '../layouts/Base.astro'
 import ItemCard from '../components/ItemCard.astro'
 import { loadCatalogue, loadMedia } from '../lib/catalogue'
 import { loadGrids, loadGridMedia, GRID_CATEGORY_LABELS } from '../lib/grids'
-import { loadTemplates, loadTemplateMedia } from '../lib/templates'
 import { CATEGORY_LABELS } from '../../../tools/schema/meta'
 
 const items = loadCatalogue()
 const grids = loadGrids()
-const templates = loadTemplates()
 
 /*
- * The front of the templates wall, not a second pick.
- *
- * This used to name three slugs itself, for variety: a dark machine, a page
- * made of type and a soft product interface. That was a judgement about which
- * templates matter most, and the wall now carries the same judgement in
- * WALL_FRONT, so keeping both meant the front door and the wall could disagree
- * about which template to meet first. They did.
- */
-const SHOWN_TEMPLATES = templates.slice(0, 3).map(template => template.slug)
-/*
- * The front of the effects wall, for the same reason as the templates above.
+ * The front of the effects wall, not a second pick.
  *
  * This named three slugs of its own, one of each kind: a three.js scene, a
  * shader backdrop and a text effect. That was a reasonable pick and it is a
@@ -100,30 +81,15 @@ const shelves = [
         label: GRID_CATEGORY_LABELS[grid.category],
         media: loadGridMedia(grid.slug)
       }))
-  },
-  {
-    heading: 'Templates',
-    blurb: 'Whole pages, one file each',
-    href: '/templates',
-    total: templates.length,
-    cards: SHOWN_TEMPLATES.map(slug => templates.find(t => t.slug === slug))
-      .filter(t => t !== undefined)
-      .map(template => ({
-        href: `/templates/${template.slug}`,
-        name: template.name,
-        description: template.description,
-        label: template.ground === 'dark' ? 'Dark' : 'Light',
-        media: loadTemplateMedia(template.slug)
-      }))
   }
 ]
 
-const total = items.length + grids.length + templates.length
+const total = items.length + grids.length
 ---
 
 <Base
-  title="Beamish: web effects, templates and grids for AI agents"
-  description="Whole pages, three.js scenes, WebGL shaders and interface components. Nothing to install: copy a prompt, paste it into your AI agent, and it writes the code."
+  title="Beamish: web effects and grids for AI agents"
+  description="Three.js scenes, WebGL shaders, interface components and CSS grids. Nothing to install: copy a prompt, paste it into your AI agent, and it writes the code."
 >
   <section class="spine pt-32 pb-16 md:pt-44">
     {/*
@@ -150,7 +116,7 @@ const total = items.length + grids.length + templates.length
     <h1
       class="col-span-12 grid grid-cols-12 gap-x-2 text-[10.5svw] leading-[0.86] font-bold tracking-[-0.012em] uppercase lg:text-[6.6svw]"
     >
-      <span class="col-span-12">Pages, effects</span>
+      <span class="col-span-12">Effects</span>
       {/* The stepping is a composition for a wide screen. On a phone the
           columns are narrow enough that an indented line wraps, which turns
           three placed lines into four flowed ones, so below lg each takes the
@@ -159,16 +125,14 @@ const total = items.length + grids.length + templates.length
       <span class="col-span-12 lg:col-span-9 lg:col-start-4">for AI agents</span>
     </h1>
     <p class="text-l2 col-span-12 mt-10 text-[1rem] sm:col-span-9 lg:col-span-6 lg:col-start-4">
-      Whole pages you can take as one file, three.js scenes, WebGL shaders, text
-      animations, interface components and the grids underneath them. There is
-      nothing to install. Pick one, press Copy prompt, and paste it into Claude
-      Code or Cursor. Your agent fetches the source and writes it into your
-      project.
+      Three.js scenes, WebGL shaders, text animations, interface components and
+      the grids to lay them out on. There is nothing to install. Pick one, press
+      Copy prompt, and paste it into Claude Code or Cursor. Your agent fetches
+      the source and writes it into your project.
     </p>
     <p class="text-l2 col-span-12 mt-5 text-[1rem] sm:col-span-9 lg:col-span-6 lg:col-start-4">
-      Beamish is an open source library of web effects, page templates and CSS
-      grids for people building sites with an AI coding agent. It is MIT
-      licensed and made by <a class="dotted-hit" href="https://oscarbeamish.com/"
+      Beamish is an open source library of web effects and CSS grids for people
+      building sites with an AI coding agent. It is MIT licensed and made by <a class="dotted-hit" href="https://oscarbeamish.com/"
         >Oscar Beamish</a
       >, a freelance web developer in London.
     </p>

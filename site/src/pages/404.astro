@@ -19,14 +19,13 @@
  * The rule the research is unanimous on: an illustration with a clever line
  * and no exits is decoration rather than a page. So the exits are the item.
  * `nearest` is a real option with a real effect, the panel fills with whatever
- * the address nearly matched, and the three walls are plain links that work
+ * the address nearly matched, and the two walls are plain links that work
  * with no script at all.
  */
 import Base from '../layouts/Base.astro'
 import PromptButtons from '../components/PromptButtons.astro'
 import { loadCatalogue, PIN } from '../lib/catalogue'
 import { loadGrids } from '../lib/grids'
-import { loadTemplates } from '../lib/templates'
 import prompt from '../lib/not-found-prompt.md?raw'
 
 /*
@@ -37,8 +36,7 @@ import prompt from '../lib/not-found-prompt.md?raw'
  */
 const known = [
   ...loadCatalogue().map(item => ({ href: `/${item.group}/${item.slug}`, name: item.name })),
-  ...loadGrids().map(grid => ({ href: `/grids/${grid.slug}`, name: grid.name })),
-  ...loadTemplates().map(t => ({ href: `/templates/${t.slug}`, name: t.name }))
+  ...loadGrids().map(grid => ({ href: `/grids/${grid.slug}`, name: grid.name }))
 ]
 
 /*
@@ -100,7 +98,7 @@ const notes = [
   'It says whether the address ever existed, where it can tell. A changelog and a redirect table already know; the 404 is simply the place that knowledge finally gets read',
   'It moves once, on arrival, and then stops. Every other item here earns its motion over a period; this one has a single thing to say and says it, because the reader is in a hurry and did not choose to be here',
   'The movement is the correction rather than a flourish. Where the address nearly matches something real, DecodeText resolves the one you typed into the one you meant and that becomes the link, so the apology and the fix are the same gesture. Where nothing is close it resolves back into what you typed, which is the honest answer and still tells you the page tried',
-  'It works with no JavaScript, because a failing deploy is a common reason to be here at all. The nearest matches need script; the three walls do not',
+  'It works with no JavaScript, because a failing deploy is a common reason to be here at all. The nearest matches need script; the two walls do not',
   'No canvas and no context. The cost is one short run of DecodeText, which is 0.4ms on its own page and happens once, so the only honest way to write the frame budget is the one it is written as'
 ]
 ---
@@ -175,10 +173,9 @@ const notes = [
     */}
     <section class="mt-16">
       <h2 class="border-line border-b pb-3 text-[1.05rem]">Where you were probably going</h2>
-      <ul class="mt-4 grid gap-2 text-[0.95rem] sm:grid-cols-3">
+      <ul class="mt-4 grid gap-2 text-[0.95rem] sm:grid-cols-2">
         <li class="border-line border-t pt-3"><a href="/effects">Effects and components</a></li>
         <li class="border-line border-t pt-3"><a href="/grids">Grids</a></li>
-        <li class="border-line border-t pt-3"><a href="/templates">Templates</a></li>
       </ul>
     </section>
 
